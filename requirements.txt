@@ -16,6 +16,8 @@ tqdm
 # SFMformer-specific dependencies
 einops
 timm
-pywt
+PyWavelets
 ninja
 fvcore
+matplotlib
+cupy-cuda12x  # match your CUDA version

@@ -72,7 +72,7 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: experiments/pretrained_models/101_SFMformer_SRx2_scratch_4.pth
+  pretrain_network_g: experiments/pretrained_models/101_SFMformer_SRx2_scratch.pth
   strict_load_g: yes
   param_key_g: params_ema
 

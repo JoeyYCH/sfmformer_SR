@@ -338,7 +338,7 @@ if __name__ == '__main__':
 
     # 生成假的範例圖片做 demo
     print("Generating demo images...")
-    os.makedirs('/home/claude/demo_sr', exist_ok=True)
+    os.makedirs('demo_sr', exist_ok=True)
 
     for i, name in enumerate(['LR', 'SwinIR', 'PFT', 'Ours']):
         np.random.seed(42 + i)
@@ -351,14 +351,14 @@ if __name__ == '__main__':
             img = Image.fromarray(base)
         else:
             img = Image.fromarray(base).filter(ImageFilter.GaussianBlur(radius=1))
-        img.save(f'/home/claude/demo_sr/{name}.png')
+        img.save(f'demo_sr/{name}.png')
 
     # 單 ROI demo
     create_sr_comparison(
-        image_paths=[f'/home/claude/demo_sr/{n}.png' for n in ['LR', 'SwinIR', 'PFT', 'Ours']],
+        image_paths=[f'demo_sr/{n}.png' for n in ['LR', 'SwinIR', 'PFT', 'Ours']],
         labels=['LR (×4)', 'SwinIR', 'PFT', 'Ours'],
         roi_box=(30, 40, 90, 100),
-        output_path='/home/claude/demo_sr/comparison_demo.png',
+        output_path='demo_sr/comparison_demo.png',
         zoom_scale=3,
         zoom_position='br',
         border_width=2,
@@ -366,13 +366,13 @@ if __name__ == '__main__':
 
     # 多 ROI demo
     create_sr_comparison_multi_roi(
-        image_paths=[f'/home/claude/demo_sr/{n}.png' for n in ['LR', 'SwinIR', 'PFT', 'Ours']],
+        image_paths=[f'demo_sr/{n}.png' for n in ['LR', 'SwinIR', 'PFT', 'Ours']],
         labels=['LR (×4)', 'SwinIR', 'PFT', 'Ours'],
         roi_boxes=[
             (20, 20, 70, 70),
             (150, 150, 220, 220),
         ],
         zoom_positions=['tl', 'br'],
-        output_path='/home/claude/demo_sr/comparison_multi_roi_demo.png',
+        output_path='demo_sr/comparison_multi_roi_demo.png',
         zoom_scale=3,
     )
