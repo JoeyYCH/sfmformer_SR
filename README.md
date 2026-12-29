@@ -165,19 +165,19 @@ The GUI and the CPU version for the Raspberry Pi 5 are in [sfmformer-sr-deploy](
 
 ## 📊 Results
 
-PSNR (dB) / SSIM on the Y channel, with bicubic downsampling. "Retrained" is PFT-light trained by us under the same data and batch size as SFMformer. "Published" is quoted from the PFT paper. The comparison with other methods is given in Table 1 of the paper.
+PSNR (dB) / SSIM on the Y channel, with bicubic downsampling. "Retrained" is PFT-light trained by us under the same data and batch size as SFMformer. "Published" is quoted from the PFT paper. The FLOPs of the retrained PFT-light and SFMformer are computed with `model.flops()` at an output resolution of 1280x720. The comparison with other methods is given in Table 1 of the paper.
 
 | Scale | Method | Params | FLOPs | Set5 | Set14 | BSD100 | Urban100 | Manga109 |
 |:--|:--|:--|:--|:--|:--|:--|:--|:--|
 | x2 | PFT-light (published) | 776K | 278.3G | 38.36 / 0.9620 | 34.19 / 0.9232 | 32.43 / 0.9030 | 33.67 / 0.9411 | 39.55 / 0.9792 |
-| x2 | PFT-light (retrained) | 776K | 278.3G | 38.33 / 0.9618 | 34.06 / 0.9218 | 32.41 / 0.9026 | 33.36 / 0.9385 | 39.50 / 0.9790 |
-| x2 | **SFMformer** | 970K | 315.1G | 38.40 / 0.9620 | 34.20 / 0.9227 | 32.45 / 0.9032 | 33.53 / 0.9397 | 39.73 / 0.9794 |
+| x2 | PFT-light (retrained) | 776K | 278.0G | 38.33 / 0.9618 | 34.06 / 0.9218 | 32.41 / 0.9026 | 33.36 / 0.9385 | 39.50 / 0.9790 |
+| x2 | **SFMformer** | 970K | 312.5G | 38.40 / 0.9620 | 34.20 / 0.9227 | 32.45 / 0.9032 | 33.53 / 0.9397 | 39.73 / 0.9794 |
 | x3 | PFT-light (published) | 783K | 123.5G | 34.81 / 0.9305 | 30.75 / 0.8493 | 29.33 / 0.8116 | 29.43 / 0.8759 | 34.60 / 0.9510 |
-| x3 | PFT-light (retrained) | 783K | 123.5G | 34.78 / 0.9303 | 30.70 / 0.8481 | 29.32 / 0.8112 | 29.22 / 0.8728 | 34.57 / 0.9505 |
-| x3 | **SFMformer** | 977K | 140.6G | 34.88 / 0.9311 | 30.79 / 0.8500 | 29.38 / 0.8125 | 29.37 / 0.8744 | 34.88 / 0.9516 |
+| x3 | PFT-light (retrained) | 783K | 123.4G | 34.78 / 0.9303 | 30.70 / 0.8481 | 29.32 / 0.8112 | 29.22 / 0.8728 | 34.57 / 0.9505 |
+| x3 | **SFMformer** | 977K | 139.4G | 34.88 / 0.9311 | 30.79 / 0.8500 | 29.38 / 0.8125 | 29.37 / 0.8744 | 34.88 / 0.9516 |
 | x4 | PFT-light (published) | 792K | 69.6G | 32.63 / 0.9005 | 28.92 / 0.7891 | 27.79 / 0.7445 | 27.20 / 0.8171 | 31.51 / 0.9204 |
-| x4 | PFT-light (retrained) | 792K | 69.6G | 32.55 / 0.8992 | 28.91 / 0.7887 | 27.77 / 0.7435 | 26.98 / 0.8120 | 31.45 / 0.9192 |
-| x4 | **SFMformer** | 987K | 79.8G | 32.70 / 0.9008 | 28.98 / 0.7900 | 27.82 / 0.7450 | 27.13 / 0.8158 | 31.65 / 0.9212 |
+| x4 | PFT-light (retrained) | 792K | 69.5G | 32.55 / 0.8992 | 28.91 / 0.7887 | 27.77 / 0.7435 | 26.98 / 0.8120 | 31.45 / 0.9192 |
+| x4 | **SFMformer** | 987K | 79.1G | 32.70 / 0.9008 | 28.98 / 0.7900 | 27.82 / 0.7450 | 27.13 / 0.8158 | 31.65 / 0.9212 |
 
 ---
 
