@@ -49,11 +49,28 @@ The capacity-matched PFT-light and the baseline seed repetitions use `ablation/a
 
 Seed 0 of Table 6 is `SFMformer_x4.pth` and `ablation_baseline_PFT-light_retrained_x4.pth`.
 
-## 4. Evaluation protocol
+## 4. Selection-set diagnostic (Table 7)
+
+Table 7 needs no additional training. It compares the baseline (retrained PFT-light) and the DFE-only variant of Section 2 at x2 and x4, with the checkpoints below.
+
+| Scale | Baseline | With DFE |
+|---|---|---|
+| x2 | `ablation_baseline_PFT-light_retrained_x2.pth` | `ablation_DFE_only_x2.pth` |
+| x4 | `ablation_baseline_PFT-light_retrained_x4.pth` | `ablation_DFE_only_x4.pth` |
+
+The script `revision/selection_diagnostic.py` runs in this repository and does not need a PFT-SR checkout. It was added to the main branch after the `v1.1-neurocomputing` tag. Save the checkpoints under `experiments/pretrained_models/` and run:
+
+```bash
+python revision/selection_diagnostic.py --scale 4 --base_ckpt experiments/pretrained_models/ablation_baseline_PFT-light_retrained_x4.pth --dfe_ckpt experiments/pretrained_models/ablation_DFE_only_x4.pth
+```
+
+It prints the rows of Table 7 and saves the per-image and per-layer values as CSV files. `B100` is the folder name of BSD100. The columns with random indices depend on the random number generator of the device and can change slightly.
+
+## 5. Evaluation protocol
 
 PSNR and SSIM are computed on the Y channel after cropping a border equal to the scale factor, with the tiled test of `SFMformerModel.test` / `PFTModel.test`.
 
-## 5. Checksums (MD5)
+## 6. Checksums (MD5)
 
 | Release asset | MD5 |
 |---|---|
