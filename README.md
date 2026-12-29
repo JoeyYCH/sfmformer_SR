@@ -74,7 +74,32 @@ cd ..
 
 ## 📂 Dataset Preparation
 
-Please download the training and testing datasets from [HiT-SR](https://github.com/XiangZ-0/HiT-SR). The models are trained on DF2K (DIV2K + Flickr2K, 3,450 images). The configuration files read these images from a folder named `datasets/DIV2K`.
+### Test sets
+
+Download the test sets (Set5, Set14, BSD100, Urban100, Manga109) from the link in the [Testing section of PFT-SR](https://github.com/CVL-UESTC/PFT-SR#testing) and unpack `TestDataSR.zip` into the folder `datasets/`. The configuration files use the folder structure of this package:
+
+```
+datasets/TestDataSR/
+├── HR/{Set5,Set14,B100,Urban100,Manga109}/{x2,x3,x4}/
+└── LR/LRBI/{Set5,Set14,B100,Urban100,Manga109}/{x2,x3,x4}/
+```
+
+BSD100 is stored in the folder `B100`. Each LR image must have the same file name as its HR image, for example `HR/Set5/x4/baby.png` and `LR/LRBI/Set5/x4/baby.png`. Test sets with other names, such as `babyx4.png` in the package of HiT-SR, must be renamed first.
+
+### Training set
+
+The models are trained on DF2K, that is, [DIV2K](https://data.vision.ee.ethz.ch/cvl/DIV2K/) (800 images) and [Flickr2K](https://cv.snu.ac.kr/research/EDSR/Flickr2K.tar) (2,650 images). Put the images of both datasets together in the folder named `DIV2K`:
+
+```
+datasets/DIV2K/
+├── DIV2K_train_HR/                  # 000001.png, ...
+└── DIV2K_train_LR_bicubic/
+    ├── X2/                          # 000001x2.png, ...
+    ├── X3/                          # 000001x3.png, ...
+    └── X4/                          # 000001x4.png, ...
+```
+
+The file names are free, but each LR image must have the name of its HR image followed by `x2`, `x3`, or `x4`.
 
 ---
 
@@ -88,7 +113,7 @@ The weights are attached to the release [v1.1-neurocomputing](https://github.com
 | `SFMformer_x3.pth` | `102_SFMformer_SRx3_finetune.pth` |
 | `SFMformer_x4.pth` | `103_SFMformer_SRx4_finetune.pth` |
 
-The release also contains the ablation variants, the capacity-matched PFT-light, the seed repetitions, and the training logs. [REPRODUCE.md](REPRODUCE.md) maps each model to its checkpoint and configuration file.
+The release also contains the ablation variants, the capacity-matched PFT-light, the seed repetitions, and the training logs. [REPRODUCE.md](REPRODUCE.md) maps each model to its checkpoint and configuration file, and lists the scripts of Tables 4, 7, 8, and 9.
 
 ---
 
@@ -129,6 +154,12 @@ To run the model on your own images:
 ```bash
 python inference.py -i path/to/image_or_folder -o results/test/ --scale 4
 ```
+
+---
+
+## 🍓 Deployment
+
+The GUI and the CPU version for the Raspberry Pi 5 are in [sfmformer-sr-deploy](https://github.com/JoeyYCH/sfmformer-sr-deploy).
 
 ---
 

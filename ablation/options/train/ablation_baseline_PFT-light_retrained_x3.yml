@@ -97,7 +97,7 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: experiments/pretrained_models/101_PFT_light_SRx2_scrach.pth
+  pretrain_network_g: experiments/pretrained_models/ablation_baseline_PFT-light_retrained_x2.pth
   strict_load_g: false
   resume_state: ~
 

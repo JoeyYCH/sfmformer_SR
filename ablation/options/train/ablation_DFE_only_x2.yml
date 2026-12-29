@@ -98,7 +98,7 @@ network_g:
 path:
   pretrain_network_g: ~
   strict_load_g: true
-  resume_state: ~ #./experiments/101_PFT_light_SRx2_scratch(testParams104)/training_states/50000.state
+  resume_state: ~
 
 # training settings
 train:

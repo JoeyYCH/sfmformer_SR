@@ -97,9 +97,9 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: ./experiments/pretrained_models/101_PFT_light_SRx2_scratch(DFE).pth
+  pretrain_network_g: experiments/pretrained_models/ablation_DFE_only_x2.pth
   strict_load_g: false
-  resume_state: ./experiments/103_PFT_light_SRx4_finetune(DFE)/training_states/230000.state
+  resume_state: ~
 
 # training settings
 train:

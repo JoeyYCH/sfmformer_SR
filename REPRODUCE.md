@@ -18,9 +18,17 @@ Two entries in the configuration files have no effect. The training code does no
 
 ## 2. Ablation variants (Tables 3 and 4)
 
-The ablation variants were trained with the PFT-SR code base (https://github.com/CVL-UESTC/PFT-SR). To evaluate one, copy the corresponding file from `ablation/archs/` to `basicsr/archs/pft_arch.py` of a PFT-SR checkout, and run `basicsr/test.py` with the configuration below (change the validation datasets to the test sets). The WMA-only variant also needs `basicsr/archs/idynamicdwconv_util.py` of this repository in the same folder, together with the packages `PyWavelets`, `einops`, and `cupy`. Each checkpoint loads into its architecture file with `strict=True`.
+**Testing.** The variants can be tested in this repository, without a PFT-SR checkout. Save the release assets under `experiments/pretrained_models/` with their original names, prepare the test sets as described in the README, and run:
 
-| Model | Release asset | Architecture file | Configuration | Initialization | Loss |
+```bash
+python ablation/run_test.py -opt ablation/options/test/ablation_DFE_only_x4.yml
+```
+
+The folder `ablation/options/test/` contains one test configuration for each of the nine models. The entry `arch_file` selects the architecture file, and each checkpoint is loaded with `strict=True`.
+
+**Training.** The variants were trained with the PFT-SR code base (https://github.com/CVL-UESTC/PFT-SR). To train one, copy the corresponding file from `ablation/archs/` to `basicsr/archs/pft_arch.py` of a PFT-SR checkout and use the training configuration below. The WMA-only variant also needs `basicsr/archs/idynamicdwconv_util.py` of this repository in the same folder, together with the packages `PyWavelets`, `einops`, and `cupy`.
+
+| Model | Release asset | Architecture file | Training configuration | Initialization | Loss |
 |---|---|---|---|---|---|
 | Baseline (retrained PFT-light) x2 | `ablation_baseline_PFT-light_retrained_x2.pth` | pft_arch_baseline.py | ablation/options/train/ablation_baseline_PFT-light_retrained_x2.yml | random | L1 |
 | Baseline (retrained PFT-light) x3 | `ablation_baseline_PFT-light_retrained_x3.pth` | pft_arch_baseline.py | ablation/options/train/ablation_baseline_PFT-light_retrained_x3.yml | from x2 | L1 |
@@ -32,11 +40,17 @@ The ablation variants were trained with the PFT-SR code base (https://github.com
 | WMA only x3 | `ablation_WMA_only_x3.pth` | pft_arch_wma.py | ablation/options/train/ablation_WMA_only_x3.yml | from x2 | L1 + 0.1 x Fourier loss |
 | WMA only x4 | `ablation_WMA_only_x4.pth` | pft_arch_wma.py | ablation/options/train/ablation_WMA_only_x4.yml | from x2 | L1 + 0.1 x Fourier loss |
 
-The Fourier loss is the `FFTLoss` class in `basicsr/losses/basic_loss.py` of this repository. To train a model with this loss in a PFT-SR checkout, copy the class into that checkout and add the `fft_opt` lines of `basicsr/models/sr_model.py` of this repository. The x2 models are trained for 500K iterations with lr 5e-4, and the x3 and x4 models are fine-tuned from the x2 model of the same variant for 250K iterations with lr 2e-4. The `pretrain_network_g` paths in the configurations refer to the local file names used during training. Replace them with the corresponding release assets. The training configuration and log of the baseline at x4 were not retained. It was fine-tuned from the baseline x2 model under the same protocol as the other x4 models, and its TensorBoard events record only the L1 loss.
+The Fourier loss is the `FFTLoss` class in `basicsr/losses/basic_loss.py` of this repository. To train a model with this loss in a PFT-SR checkout, copy the class into that checkout and add the `fft_opt` lines of `basicsr/models/sr_model.py` of this repository. The x2 models are trained for 500K iterations with lr 5e-4, and the x3 and x4 models are fine-tuned from the x2 model of the same variant for 250K iterations with lr 2e-4. In the training configurations, the local paths of the original runs (`pretrain_network_g` and `resume_state`) were replaced with the names of the release assets and with `~`. The training configuration and log of the baseline at x4 were not retained. It was fine-tuned from the baseline x2 model under the same protocol as the other x4 models, and its TensorBoard events record only the L1 loss.
 
 ## 3. Capacity-matched PFT-light and seed repetitions (Tables 5 and 6)
 
 The capacity-matched PFT-light and the baseline seed repetitions use `ablation/archs/pft_arch_baseline.py` (the embedding dimension is set in the configuration). The SFMformer seed repetitions use this repository.
+
+The test configurations are in `revision/options/test/` and are used in the same way, for example:
+
+```bash
+python ablation/run_test.py -opt revision/options/test/capacity_matched_PFT-light_w60_x4.yml
+```
 
 | Model | Release asset | Configuration | Initialization | Loss |
 |---|---|---|---|---|
@@ -58,7 +72,7 @@ Table 7 needs no additional training. It compares the baseline (retrained PFT-li
 | x2 | `ablation_baseline_PFT-light_retrained_x2.pth` | `ablation_DFE_only_x2.pth` |
 | x4 | `ablation_baseline_PFT-light_retrained_x4.pth` | `ablation_DFE_only_x4.pth` |
 
-The script `revision/selection_diagnostic.py` runs in this repository and does not need a PFT-SR checkout. It was added to the main branch after the `v1.1-neurocomputing` tag. Save the checkpoints under `experiments/pretrained_models/` and run:
+The script `revision/selection_diagnostic.py` runs in this repository and does not need a PFT-SR checkout. Save the checkpoints under `experiments/pretrained_models/` and run:
 
 ```bash
 python revision/selection_diagnostic.py --scale 4 --base_ckpt experiments/pretrained_models/ablation_baseline_PFT-light_retrained_x4.pth --dfe_ckpt experiments/pretrained_models/ablation_DFE_only_x4.pth
@@ -66,11 +80,38 @@ python revision/selection_diagnostic.py --scale 4 --base_ckpt experiments/pretra
 
 It prints the rows of Table 7 and saves the per-image and per-layer values as CSV files. `B100` is the folder name of BSD100. The columns with random indices depend on the random number generator of the device and can change slightly.
 
-## 5. Evaluation protocol
+## 5. Bootstrap confidence intervals (Table 4)
 
-PSNR and SSIM are computed on the Y channel after cropping a border equal to the scale factor, with the tiled test of `SFMformerModel.test` / `PFTModel.test`.
+`revision/per_image/` contains the PSNR and SSIM of every test image for the four models of the ablation at the three scales. The following command computes the gains and intervals of Table 4 from these files. It needs only NumPy.
 
-## 6. Checksums (MD5)
+```bash
+python revision/bootstrap_ci.py
+```
+
+The per-image files can be generated again with `revision/evaluate_per_image.py`, for example:
+
+```bash
+python revision/evaluate_per_image.py -opt ablation/options/test/ablation_DFE_only_x4.yml --out revision/per_image/DFE_only_x4.csv
+```
+
+## 6. FLOPs, latency, and memory on the GPU (Table 8)
+
+```bash
+python revision/benchmark_gpu.py --measure flops --opt options/test/103_SFMformer_SRx4_finetune.yml
+python revision/benchmark_gpu.py --measure latency --opt options/test/103_SFMformer_SRx4_finetune.yml
+```
+
+The text at the top of the script explains how to measure PFT-light and the other methods, which need their official repositories. The recorded outputs behind Table 8 are `revision/results/table8_flops.jsonl` and `revision/results/table8_latency.jsonl`. The latency depends on the GPU and on its load.
+
+## 7. Runtime and memory on the Raspberry Pi 5 (Table 9)
+
+The script `benchmark_pi.py` and the recorded outputs are in the deployment repository, https://github.com/JoeyYCH/sfmformer-sr-deploy.
+
+## 8. Evaluation protocol
+
+PSNR and SSIM are computed on the Y channel after cropping a border equal to the scale factor, with the tiled test of `SFMformerModel.test` / `PFTModel.test`. The last digit can differ between runs and devices because of floating-point rounding. For example, the SSIM of SFMformer on Set5 at x4 is 0.90085, which is printed as 0.9008 by `revision/evaluate_per_image.py` and as 0.9009 by `basicsr/test.py`.
+
+## 9. Checksums (MD5)
 
 | Release asset | MD5 |
 |---|---|

@@ -97,7 +97,7 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: ./experiments/101_PFT_light_SRx2_scratch(WMAv2_only)/models/net_g_latest.pth
+  pretrain_network_g: experiments/pretrained_models/ablation_WMA_only_x2.pth
   strict_load_g: false
   resume_state: ~
 
